@@ -8,7 +8,7 @@ Notes and practical tasks from **Learning Resources**, a student group I run fro
 |---|---|---|---|---|
 | 1 | Introduction and the CIA Triad | [Read](week-01-introduction/README.md) | [Secure your own account](week-01-introduction/task.md) | |
 | 2 | Common cyber attacks | [Read](week-02-common-attacks/README.md) | [Investigate a scam message](week-02-common-attacks/task.md) | [Why weak passwords fall](week-02-common-attacks/lab.md) |
-| 3 | Networking basics: IP, ports, DNS, HTTP | Added after the group finishes it | | |
+| 3 | Networking basics: IP, ports, DNS, HTTP | [Read](week-03-networking/README.md) | [Find your address](week-03-networking/task.md) | |
 
 **Still to come:** Linux, a home lab, Wireshark, Nmap, Python, CVEs and OSINT, OWASP Top 10, Burp Suite, cryptography, SOC and malware analysis, Active Directory, cloud and AI security, and finally bug bounty reporting and careers.
 
