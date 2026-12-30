@@ -12,6 +12,10 @@ Notes and practical tasks from **Learning Resources**, a student group I run fro
 
 **Still to come:** Linux, a home lab, Wireshark, Nmap, Python, CVEs and OSINT, OWASP Top 10, Burp Suite, cryptography, SOC and malware analysis, Active Directory, cloud and AI security, and finally bug bounty reporting and careers.
 
+## News
+
+[Cyber security news](news/README.md), explained for beginners. Latest issue: [31 December 2026](news/2026-12-31.pdf).
+
 ## How to use it
 
 1. Read the notes for the week. They take about 10 minutes.
