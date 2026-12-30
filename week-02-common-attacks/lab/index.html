@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2 lab: Pakistan1 took 44 guesses</title>
+<meta name="description" content="A 20-minute beginner lab on why common passwords fall first. Runs in your browser with invented passwords only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a href="https://github.com/f19uet192-ctrl/cyber-security-course">Learning Resources</a>
+  <span>Week 2 lab, 20 minutes</span>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <h1>Pakistan1 took <em>44&nbsp;guesses.</em></h1>
+    <p class="lead">It has a capital letter and a number, so plenty of websites would accept it. An attacker reaches it in no time, because they know the small changes people make to common words.</p>
+  </section>
+
+  <section class="attack" aria-labelledby="attack-title">
+    <div class="wrap attack-grid">
+      <div class="controls">
+        <h2 id="attack-title">Run the attack</h2>
+        <p>Pick an invented account. The attacker has ten common words and tries each one eight ways.</p>
+        <form id="form">
+          <fieldset>
+            <legend>Whose password?</legend>
+            <label><input type="radio" name="who" value="123456"><span><b>student1</b> 123456</span></label>
+            <label><input type="radio" name="who" value="pakistan"><span><b>student2</b> pakistan</span></label>
+            <label><input type="radio" name="who" value="Pakistan1" checked><span><b>student3</b> Pakistan1</span></label>
+            <label><input type="radio" name="who" value="river-candle-orbit-47"><span><b>student4</b> river-candle-orbit-47</span></label>
+            <label><input type="radio" name="who" value="own" id="own-choice"><span><b>You</b> invent one</span></label>
+          </fieldset>
+          <div class="own" id="own" hidden>
+            <label for="own-text">Your invented password</label>
+            <input id="own-text" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="own-help">
+            <p id="own-help">Never type a password you really use. Not here, not on any practice page.</p>
+          </div>
+          <button type="submit" id="run">Start guessing</button>
+        </form>
+      </div>
+      <div class="sheet">
+        <p class="note" id="note" role="status">Guess 44. A capital and a 1, that's all it was.</p>
+        <ol class="wall" id="wall" aria-label="The 80 guesses, in the order they are tried"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <h2>"Not found" does not mean safe</h2>
+    <div>
+      <p><b>student4</b> uses river-candle-orbit-47. It survives because it is long and is not one common word with a small change. This list never gets near it.</p>
+      <p>But this list has ten words. Real ones hold millions of passwords from old leaks. If the same password ever leaked from another website, it may already be on those lists, however long it is.</p>
+    </div>
+  </section>
+
+  <section class="wrap speed" aria-labelledby="speed-title">
+    <h2 id="speed-title">One second of guessing, or ten hours</h2>
+    <p class="measure">A website should store a hash of your password, not the password. The attacker hashes each guess and compares. How long that takes depends on which hash the website chose.</p>
+    <figure>
+      <div class="line">
+        <p class="hand first">SHA-256 finishes here,<br>after 1 second</p>
+        <div class="bar" role="img" aria-label="A bar showing about ten hours. SHA-256 needs only the first second of it. scrypt needs all of it."><i></i></div>
+        <div class="ticks" aria-hidden="true"><span>0</span><span>5 hours</span><span>10 hours</span></div>
+        <p class="hand last">scrypt is still going<br>until here</p>
+      </div>
+      <figcaption>Time to check the same 623,007 guesses, from one test on our laptop. SHA-256 managed 623,007 guesses a second and scrypt managed 17. Attackers with graphics cards are far faster at SHA-256.</figcaption>
+    </figure>
+    <div class="columns">
+      <p><b>SHA-256</b> is built to be fast. That is good for checking a downloaded file and bad for storing passwords.</p>
+      <p><b>scrypt</b> is built to be slow and to use a lot of memory, so every guess costs the attacker something.</p>
+      <p><b>A salt</b> is a random value added for each user. Two people with the same password then get different hashes, so one guess cannot be checked against everyone at once.</p>
+    </div>
+  </section>
+
+  <section class="own-machine" aria-labelledby="py-title">
+    <div class="wrap py-grid">
+      <div>
+        <h2 id="py-title">Now do it on your own computer</h2>
+        <p>This page compares plain words to keep things simple. The Python file does it properly: it hashes every guess, then measures your computer's speed.</p>
+        <p>You need Python 3 and <a href="../password_lab.py" download>password_lab.py</a>. Open a terminal in the same folder and run it.</p>
+      </div>
+      <pre tabindex="0" aria-label="Example output of the Python file"><code><b>python password_lab.py</b>
+
+student1: found '123456' after 9 guesses
+student2: found 'pakistan' after 41 guesses
+student3: found 'Pakistan1' after 44 guesses
+student4: not found after 80 guesses
+
+SHA-256:   623,007 guesses per second
+scrypt:         17 guesses per second</code></pre>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <h2>Then change something</h2>
+    <ol class="changes">
+      <li>Give student4 a password that looks strong to you but still gets found.</li>
+      <li>Add three words to the list that people in your city would pick. Your cricket team counts.</li>
+      <li>Add the ending <code>2026</code> to the variations. How many guesses does student4 take now?</li>
+    </ol>
+  </section>
+
+  <section class="wrap questions" aria-labelledby="q-title">
+    <h2 id="q-title">Three questions</h2>
+    <details><summary>Why was Pakistan1 almost as weak as pakistan?</summary><p>It is the same common word with a change everyone makes. The attack tries those changes automatically, so it cost three extra guesses.</p></details>
+    <details><summary>With the ending 2026 added, how many guesses for student4?</summary><p>100, and it is still not found. Ten words now have ten versions each. Extra endings do not help when the word itself is not on the list.</p></details>
+    <details><summary>How does a password manager help here?</summary><p>It makes a long random password for every site. There is no common word to guess, and one leaked password does not open your other accounts.</p></details>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><b>Use invented passwords only.</b> Trying passwords on someone else's account is a crime, even if you guess right.</p>
+  <p>Learning Resources, maintained by <a href="https://github.com/f19uet192-ctrl">Muhammad Zain</a></p>
+</footer>
+<script src="lab.js"></script>
+</body>
+</html>

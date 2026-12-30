@@ -83,4 +83,4 @@ Any software written to cause harm.
 
 </details>
 
-Next: [Week 2 task](task.md)
+Next: [Week 2 task](task.md), then [the password lab](lab.md)
