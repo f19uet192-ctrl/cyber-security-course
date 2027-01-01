@@ -14,7 +14,7 @@ Notes and practical tasks from **Learning Resources**, a student group I run fro
 
 ## News
 
-[Cyber security news](news/README.md), explained for beginners. Latest issue: [31 December 2026](news/2026-12-31.pdf).
+[Cyber security news](news/README.md), explained for beginners. Latest issue: [1 January 2027](news/2027-01-01.pdf).
 
 ## How to use it
 
